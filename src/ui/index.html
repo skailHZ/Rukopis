@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; img-src data: blob:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Рукопись</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <button class="brand" data-a="about" title="О программе">Рукопись</button>
+  <button data-a="new">Новый</button><button data-a="open">Открыть</button><button data-a="save" title="Ctrl+S">Сохранить</button>
+  <i></i><button data-a="word" class="key">Загрузить Word</button><button data-a="quick" class="key" title="Текст или Word сразу в рукопись с готовыми настройками">Быстрый перевод</button><button id="presets" data-a="presets" title="Готовые настройки">Пресеты</button>
+  <i></i><button data-a="undo" title="Ctrl+Z">↶</button><button data-a="redo" title="Ctrl+Y">↷</button>
+  <i></i><button data-a="zoomOut" title="Мельче">−</button><button id="zoom" data-a="zoomFit" title="Показать лист по ширине окна">100%</button><button data-a="zoomIn" title="Крупнее">+</button>
+  <span id="status" role="status"></span>
+  <button data-a="sideL" class="side" title="Показать или убрать текст" aria-label="Панель текста"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM10 5v14"/></svg></button><button data-a="sideR" class="side" title="Показать или убрать слои и настройки" aria-label="Панель слоёв"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM14 5v14"/></svg></button><button id="theme" class="side" title="Светлая или тёмная тема" aria-label="Тема"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18zM12 3a9 9 0 0 1 0 18"/></svg></button>
+  <button data-a="train">Мой почерк</button><button data-a="export" class="primary">Экспорт</button>
+</header>
+<main>
+  <section id="left">
+    <div class="bar" id="marks">
+      <button data-m="# " title="Заголовок с подчёркиванием">Заголовок</button><button data-m="- " title="Пункт списка">Список</button><button data-w="__" title="Подчеркнуть выделенное" aria-label="Подчеркнуть"><span class="fmt u">Аб</span></button><button data-w="~~" title="Зачеркнуть выделенное" aria-label="Зачеркнуть"><span class="fmt s">Аб</span></button><button data-w="[[" title="Обвести выделенное рамкой" aria-label="Обвести рамкой"><span class="fmt b">Аб</span></button>
+      <button data-a="formula">Формула</button><button data-a="table">Таблица</button><button data-a="flowImage">Рисунок</button><button data-a="space" title="Оставить пустые строки под схему">Место</button><button data-m="[страница]" title="Начать с новой страницы">Разрыв</button>
+    </div>
+    <div id="pg"><b id="pgname"></b><button id="join" title="Продолжить текст прошлой страницы" hidden>Убрать разрыв</button></div>
+    <textarea id="text" spellcheck="true" lang="ru" placeholder="Печатайте здесь текст этой страницы или загрузите Word. На листе справа он сразу появится от руки."></textarea>
+    <div id="warn"></div>
+  </section>
+  <nav id="tools" aria-label="Инструменты"></nav>
+  <section id="stage"><div id="pages"></div></section>
+  <aside id="right">
+    <div class="tabs" role="tablist"><button data-tab="layers">Слои</button><button data-tab="props">Объект</button><button data-tab="hand">Письмо</button><button data-tab="paper">Бумага</button></div>
+    <div id="panel"></div>
+  </aside>
+</main>
+<dialog id="dlg"></dialog>
+<script src="../../node_modules/jszip/dist/jszip.min.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

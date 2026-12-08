@@ -1,0 +1,75 @@
+{
+  "name": "rukopis",
+  "productName": "Рукопись",
+  "version": "1.1.0",
+  "description": "Рукопись: печатный текст вашим почерком",
+  "main": "main.cjs",
+  "type": "module",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/",
+    "dist": "electron-builder --win"
+  },
+  "dependencies": {
+    "jszip": "^3.10.2"
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0",
+    "sharp": "^0.35.6"
+  },
+  "build": {
+    "appId": "local.rukopis",
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "src/**",
+      "assets/**",
+      "package.json",
+      "!node_modules/**",
+      "node_modules/jszip/dist/jszip.min.js",
+      "node_modules/jszip/LICENSE.markdown"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        "portable",
+        "nsis"
+      ],
+      "icon": "assets/icon.png"
+    },
+    "portable": {
+      "artifactName": "Рукопись.exe"
+    },
+    "electronLanguages": [
+      "ru",
+      "en-US"
+    ],
+    "copyright": "© 2026 skailHZ",
+    "publish": null,
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "Rukopis-setup.exe",
+      "language": "1049",
+      "differentialPackage": false
+    },
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true,
+      "grantFileProtocolExtraPrivileges": false
+    }
+  },
+  "author": "skailHZ",
+  "private": true,
+  "homepage": "https://github.com/skailHZ/Rukopis",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/skailHZ/Rukopis.git"
+  }
+}

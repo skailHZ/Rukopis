@@ -1,0 +1,10 @@
+node_modules/
+dist/
+
+# личное: почерк, документы, снимки
+*.pocherk
+assets/handwriting.json
+*.rkp
+*.pdf
+*.jpg
+*.docx
